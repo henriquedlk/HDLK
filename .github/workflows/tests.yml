@@ -1,0 +1,9 @@
+name: Godot tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.4.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: godot --headless --path . --script tests/test_defensive_state.gd
